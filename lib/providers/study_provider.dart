@@ -21,6 +21,7 @@ class StudyProvider with ChangeNotifier {
 
     _subjects = subjectBox.values.toList();
     _sessions = sessionBox.values.toList();
+    print('Loaded ${_subjects.length} subjects from Hive');
     notifyListeners();
   }
 
@@ -45,7 +46,8 @@ class StudyProvider with ChangeNotifier {
         estimatedTime: estimatedTime,
         subjectId: subjectId,
       );
-      _subjects[index].topics.add(topic);
+      // Re-assign the list to ensure Hive detects the change
+      _subjects[index].topics = List<Topic>.from(_subjects[index].topics)..add(topic);
       await _subjects[index].save();
       notifyListeners();
     }
@@ -57,6 +59,8 @@ class StudyProvider with ChangeNotifier {
       final tIndex = _subjects[sIndex].topics.indexWhere((t) => t.id == topicId);
       if (tIndex != -1) {
         _subjects[sIndex].topics[tIndex].status = status;
+        // Re-assign to trigger Hive save
+        _subjects[sIndex].topics = List<Topic>.from(_subjects[sIndex].topics);
         await _subjects[sIndex].save();
         notifyListeners();
       }
@@ -97,13 +101,21 @@ class StudyProvider with ChangeNotifier {
   }
 
   double get overallProgress {
-    int total = 0;
-    int completed = 0;
+    int totalCount = 0;
+    double weightedProgress = 0.0;
     for (var s in _subjects) {
-      total += s.topics.length;
-      completed += s.topics.where((t) => t.status == TopicStatus.completed).length;
+      if (s.topics == null) continue;
+      totalCount += s.topics.length;
+      for (var t in s.topics) {
+        if (t == null) continue;
+        if (t.status == TopicStatus.completed) {
+          weightedProgress += 1.0;
+        } else if (t.status == TopicStatus.inProgress) {
+          weightedProgress += 0.5;
+        }
+      }
     }
-    return total == 0 ? 0 : (completed / total);
+    return totalCount == 0 ? 0 : (weightedProgress / totalCount);
   }
 
   Subject? get lowestCompletionSubject {

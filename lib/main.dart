@@ -3,7 +3,7 @@ import 'package:provider/provider.dart';
 import 'services/hive_service.dart';
 import 'providers/study_provider.dart';
 import 'theme/app_theme.dart';
-import 'screens/dashboard_screen.dart';
+import 'screens/main_screen.dart';
 
 void main() async {
   WidgetsFlutterBinding.ensureInitialized();
@@ -24,7 +24,7 @@ class StudySmartApp extends StatelessWidget {
         title: 'Smart Study Planner',
         debugShowCheckedModeBanner: false,
         theme: AppTheme.darkTheme,
-        home: const DashboardScreen(),
+        home: const MainScreen(),
       ),
     );
   }

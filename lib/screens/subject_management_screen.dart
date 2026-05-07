@@ -80,7 +80,11 @@ class _SubjectCard extends StatelessWidget {
     return Card(
       margin: const EdgeInsets.only(bottom: 16),
       child: ExpansionTile(
-        title: Text(subject.name, style: const TextStyle(fontWeight: FontWeight.bold)),
+        title: Text(
+          subject.name, 
+          style: const TextStyle(fontWeight: FontWeight.bold),
+          overflow: TextOverflow.ellipsis,
+        ),
         subtitle: Text('${subject.topics.length} Topics • ${subject.completionPercentage.toStringAsFixed(0)}% Complete'),
         trailing: IconButton(
           icon: const Icon(Icons.add_circle_outline, color: AppTheme.primaryColor),
@@ -93,7 +97,7 @@ class _SubjectCard extends StatelessWidget {
               child: Text('No topics added to this subject.'),
             ),
           ...subject.topics.map((topic) => ListTile(
-            title: Text(topic.name),
+            title: Text(topic.name, overflow: TextOverflow.ellipsis),
             subtitle: Text('Est. Time: ${topic.estimatedTime}h'),
             trailing: _StatusBadge(status: topic.status),
           )),

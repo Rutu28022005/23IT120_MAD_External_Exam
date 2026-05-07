@@ -50,7 +50,14 @@ class _SubjectProgressCard extends StatelessWidget {
                 Row(
                   mainAxisAlignment: MainAxisAlignment.spaceBetween,
                   children: [
-                    Text(subject.name, style: const TextStyle(fontSize: 18, fontWeight: FontWeight.bold)),
+                    Expanded(
+                      child: Text(
+                        subject.name, 
+                        style: const TextStyle(fontSize: 18, fontWeight: FontWeight.bold),
+                        overflow: TextOverflow.ellipsis,
+                      ),
+                    ),
+                    const SizedBox(width: 8),
                     Text('${subject.completionPercentage.toStringAsFixed(0)}%', style: const TextStyle(color: AppTheme.primaryColor, fontWeight: FontWeight.bold)),
                   ],
                 ),

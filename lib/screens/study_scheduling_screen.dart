@@ -79,10 +79,14 @@ class _StudySchedulingScreenState extends State<StudySchedulingScreen> {
 
   Widget _buildSubjectDropdown(StudyProvider provider) {
     return DropdownButtonFormField<Subject>(
+      isExpanded: true,
       value: _selectedSubject,
       decoration: const InputDecoration(border: OutlineInputBorder()),
       hint: const Text('Select Subject'),
-      items: provider.subjects.map((s) => DropdownMenuItem(value: s, child: Text(s.name))).toList(),
+      items: provider.subjects.map((s) => DropdownMenuItem(
+        value: s, 
+        child: Text(s.name, overflow: TextOverflow.ellipsis)
+      )).toList(),
       onChanged: (val) {
         setState(() {
           _selectedSubject = val;
@@ -94,11 +98,15 @@ class _StudySchedulingScreenState extends State<StudySchedulingScreen> {
 
   Widget _buildTopicDropdown() {
     return DropdownButtonFormField<Topic>(
+      isExpanded: true,
       value: _selectedTopic,
       decoration: const InputDecoration(border: OutlineInputBorder()),
       hint: const Text('Select Topic'),
       items: _selectedSubject?.topics
-              .map((t) => DropdownMenuItem(value: t, child: Text(t.name)))
+              .map((t) => DropdownMenuItem(
+                value: t, 
+                child: Text(t.name, overflow: TextOverflow.ellipsis)
+              ))
               .toList() ??
           [],
       onChanged: (val) {
@@ -166,7 +174,10 @@ class _StudySchedulingScreenState extends State<StudySchedulingScreen> {
           margin: const EdgeInsets.only(bottom: 12),
           child: ListTile(
             leading: const Icon(Icons.event, color: AppTheme.primaryColor),
-            title: Text('${subject.name}: ${topic.name}'),
+            title: Text(
+              '${subject.name}: ${topic.name}', 
+              overflow: TextOverflow.ellipsis,
+            ),
             subtitle: Text('${DateFormat('MMM dd, HH:mm').format(session.dateTime)} • ${session.duration}h'),
           ),
         );

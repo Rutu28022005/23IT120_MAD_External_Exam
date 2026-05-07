@@ -20,9 +20,17 @@ class Subject extends HiveObject {
   });
 
   double get completionPercentage {
-    if (topics.isEmpty) return 0.0;
-    int completedCount = topics.where((t) => t.status == TopicStatus.completed).length;
-    return (completedCount / topics.length) * 100;
+    if (topics == null || topics.isEmpty) return 0.0;
+    double totalProgress = 0.0;
+    for (var topic in topics) {
+      if (topic == null) continue;
+      if (topic.status == TopicStatus.completed) {
+        totalProgress += 1.0;
+      } else if (topic.status == TopicStatus.inProgress) {
+        totalProgress += 0.5;
+      }
+    }
+    return (totalProgress / topics.length) * 100;
   }
 }
 

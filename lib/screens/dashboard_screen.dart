@@ -1,7 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:provider/provider.dart';
 import 'package:fl_chart/fl_chart.dart';
-import 'package:font_awesome_flutter/font_awesome_flutter.dart';
 import '../providers/study_provider.dart';
 import '../theme/app_theme.dart';
 import 'subject_management_screen.dart';
@@ -32,8 +31,7 @@ class DashboardScreen extends StatelessWidget {
                       const SizedBox(height: 24),
                       _buildPrioritySection(context, provider),
                       const SizedBox(height: 24),
-                      _buildNavigationGrid(context),
-                      const SizedBox(height: 100), // Space for bottom
+                      const SizedBox(height: 40), 
                     ],
                   ),
                 ),
@@ -188,7 +186,11 @@ class DashboardScreen extends StatelessWidget {
               backgroundColor: AppTheme.primaryColor,
               child: Icon(Icons.priority_high, color: Colors.white),
             ),
-            title: Text('Priority: ${lowest.name}', style: const TextStyle(fontWeight: FontWeight.bold)),
+            title: Text(
+              'Priority: ${lowest.name}', 
+              style: const TextStyle(fontWeight: FontWeight.bold),
+              overflow: TextOverflow.ellipsis,
+            ),
             subtitle: Text(
               suggested != null 
                 ? 'Up Next: ${suggested.name}' 
@@ -207,39 +209,6 @@ class DashboardScreen extends StatelessWidget {
               ),
             ),
           ),
-        ),
-      ],
-    );
-  }
-
-  Widget _buildNavigationGrid(BuildContext context) {
-    return GridView.count(
-      shrinkWrap: true,
-      physics: const NeverScrollableScrollPhysics(),
-      crossAxisCount: 2,
-      mainAxisSpacing: 12,
-      crossAxisSpacing: 12,
-      childAspectRatio: 1.5,
-      children: [
-        _NavCard(
-          title: 'Subjects',
-          icon: FontAwesomeIcons.bookOpen,
-          onTap: () => Navigator.push(context, MaterialPageRoute(builder: (_) => const SubjectManagementScreen())),
-        ),
-        _NavCard(
-          title: 'Schedule',
-          icon: FontAwesomeIcons.calendarCheck,
-          onTap: () => Navigator.push(context, MaterialPageRoute(builder: (_) => const StudySchedulingScreen())),
-        ),
-        _NavCard(
-          title: 'Progress',
-          icon: FontAwesomeIcons.chartLine,
-          onTap: () => Navigator.push(context, MaterialPageRoute(builder: (_) => const StudyProgressScreen())),
-        ),
-        _NavCard(
-          title: 'Search',
-          icon: FontAwesomeIcons.magnifyingGlass,
-          onTap: () => Navigator.push(context, MaterialPageRoute(builder: (_) => const SearchFilterScreen())),
         ),
       ],
     );
@@ -266,32 +235,6 @@ class _StatCard extends StatelessWidget {
             Text(value, style: const TextStyle(fontSize: 20, fontWeight: FontWeight.bold)),
             const SizedBox(height: 4),
             Text(title, style: const TextStyle(fontSize: 12)),
-          ],
-        ),
-      ),
-    );
-  }
-}
-
-class _NavCard extends StatelessWidget {
-  final String title;
-  final IconData icon;
-  final VoidCallback onTap;
-
-  const _NavCard({required this.title, required this.icon, required this.onTap});
-
-  @override
-  Widget build(BuildContext context) {
-    return InkWell(
-      onTap: onTap,
-      borderRadius: BorderRadius.circular(16),
-      child: Card(
-        child: Column(
-          mainAxisAlignment: MainAxisAlignment.center,
-          children: [
-            FaIcon(icon, size: 28, color: AppTheme.primaryColor),
-            const SizedBox(height: 12),
-            Text(title, style: const TextStyle(fontWeight: FontWeight.bold)),
           ],
         ),
       ),
